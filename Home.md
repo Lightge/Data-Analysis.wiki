@@ -62,21 +62,12 @@ If metric is a callable function, it is called on each pair of instances (rows) 
 * `contamination (float in (0, 0.5], optional (default=0.1))`: The amount of contamination of the data set, i.e. the proportion of outliers in the data set. Used when fitting to define the threshold on the decision function.
 * `n_neighbors (int, optional (default=5))`: Number of neighbors to use by default for k neighbors queries.
 * `radius (float, optional (default = 1.0))`: Range of parameter space to use by default for radius_neighbors queries. 
-* `algorithm ({'auto', 'ball_tree', 'kd_tree', 'brute'}, optional)`: Algorithm used to compute the nearest neighbors:
-
-  - ’ball_tree’ will use BallTree
-  - ’kd_tree’ will use KDTree
-  - ’brute’ will use a brute-force search.
-  - ’auto’ will attempt to decide the most appropriate algorithm based on the values passed to fit() method.
-
-  Note: fitting on sparse input will override the setting of this parameter, using brute force.
-
+* `algorithm ({'auto', 'ball_tree', 'kd_tree', 'brute'}, optional)`: Algorithm used to compute the nearest neighbors.
 * `leaf_size (int, optional (default=30))`: Leaf size passed to BallTree or KDTree. This can affect the speed of the construction and query, as well as the memory required to store the tree. The optimal value depends on the nature of the problem.
 * `metric (str or callable, default 'minkowski')`: metric used for the distance computation. Any metric from scikit-learn or scipy.spatial.distance can be used.
 If ‘precomputed’, the training input X is expected to be a distance matrix.
-If metric is a callable function, it is called on each pair of instances (rows) and the resulting value recorded. The callable should take two arrays as input and return one value indicating the distance between them. This works for Scipy’s metrics, but is less efficient than passing the metric name as a string.
-See the documentation for scipy.spatial.distance for details on these metrics: http://docs.scipy.org/doc/scipy/reference/spatial.distance.html
-* `p (int, optional (default=2))`: Parameter for the Minkowski metric for sklearn.metrics.pairwise. pairwise_distances. When p = 1, this is equivalent to using manhattan_distance (l1), and euclidean_distance (l2) for p = 2. For arbitrary p, minkowski_distance (l_p) is used. See http://scikitlearn.org/stable/modules/generated/sklearn.metrics.pairwise.pairwise_distances.html
+If metric is a callable function, it is called on each pair of instances (rows) and the resulting value recorded. The callable should take two arrays as input and return one value indicating the distance between them.
+* `p (int, optional (default=2))`: Parameter for the Minkowski metric for sklearn.metrics.pairwise. pairwise_distances. When p = 1, this is equivalent to using manhattan_distance (l1), and euclidean_distance (l2) for p = 2. For arbitrary p, minkowski_distance (l_p) is used. 
 * `metric_params (dict, optional (default=None))`: Additional keyword arguments for the metric function.
 * `n_jobs (int, optional (default=1))`: The number of parallel jobs to run for neighbors search. If -1, then the number of jobs is set to the number of CPU cores. Affects only kneighbors and kneighbors_graph methods.
 
@@ -109,8 +100,7 @@ See the documentation for scipy.spatial.distance for details on these metrics: h
 * `shrinking (bool, optional)`: Whether to use the shrinking heuristic.
 * `cache_size (float, optional)`: Specify the size of the kernel cache (in MB).
 * `verbose (bool, default: False)`: Enable verbose output. Note that this setting takes advantage of a per-process runtime setting in libsvm that, if enabled, may not work properly in a multithreaded context.
-* `max_iter (int, optional (default=-1))` – Hard limit on iterations within solver, or -1 for no limit.
-
+* `max_iter (int, optional (default=-1))`: Hard limit on iterations within solver, or -1 for no limit.
 * `random_state (int, RandomState instance or None, optional (default=None))`: The seed of the pseudo random number generator to use when shuffling the data. If int, random_state is the seed used by the random number generator; If RandomState instance, random_state is the random number generator; If None, the random number generator is the RandomState instance used by np.random.
 
 **2. `MCD`:** Minimum Covariance Determinant
@@ -135,7 +125,7 @@ The Minimum Covariance Determinant covariance estimator is to be applied on Gaus
 
 > _`parameters`_
 
-* `contamination (float in (0., 0.5), optional (default=0.1))` – The amount of contamination of the data set, i.e. the proportion of outliers in the data set. Used when fitting to define the threshold on the decision function.
+* `contamination (float in (0., 0.5), optional (default=0.1))`: The amount of contamination of the data set, i.e. the proportion of outliers in the data set. Used when fitting to define the threshold on the decision function.
 * `n_estimators (int, optional (default=100))`: The number of base estimators in the ensemble.
 * `max_samples (int or float, optional (default="auto"))`: The number of samples to draw from X to train each base estimator.
 If int, then draw max_samples samples.
