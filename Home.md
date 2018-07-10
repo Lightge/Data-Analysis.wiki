@@ -31,14 +31,7 @@
 * `contamination (float in (0., 0.5), optional (default=0.1))`: The amount of contamination of the data set, i.e. the proportion of outliers in the data set. When fitting this is used to define the threshold on the decision function.
 * `n_neighbors (int, optional (default=20))`: Number of neighbors to use by default for k neighbors. If n_neighbors is larger than the number of samples provided, all samples will be used.
 * `n_jobs (int, optional (default=1))`: The number of parallel jobs to run for neighbors search. If -1, then the number of jobs is set to the number of CPU cores. Affects only kneighbors and kneighbors_graph methods.
-* `algorithm ({'auto', 'ball_tree', 'kd_tree', 'brute'}, optional)`: Algorithm used to compute the nearest neighbors:
-  - ’ball_tree’ will use BallTree
-  - ’kd_tree’ will use KDTree
-  - ’brute’ will use a brute-force search.
-  - ’auto’ will attempt to decide the most appropriate algorithm based on the values passed to fit() method.
-
-  Note: fitting on sparse input will override the setting of this parameter, using brute force.
-
+* `algorithm ({'auto', 'ball_tree', 'kd_tree', 'brute'}, optional)`: Algorithm used to compute the nearest neighbors.
 * `leaf_size (int, optional (default=30))`: Leaf size passed to BallTree or KDTree. This can affect the speed of the construction and query, as well as the memory required to store the tree. The optimal value depends on the nature of the problem.
 * `metric (str or callable, default 'minkowski')`: metric used for the distance computation. Any metric from scikit-learn or scipy.spatial.distance can be used.
 If ‘precomputed’, the training input X is expected to be a distance matrix.
